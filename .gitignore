@@ -1,0 +1,85 @@
+# --- CMake / C++ build artifacts ---
+build/
+build-*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.elf
+*.bin.elf
+*.map
+*.hex
+*.uf2
+
+# --- Coverage / profiling ---
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+coverage/
+lcov.info
+
+# --- Generated code (telemetry codegen, step 5) ---
+# The generated headers are produced by cmake/codegen.cmake at configure time.
+include/flight/telemetry/packet.hpp
+include/flight/telemetry/codec.hpp
+src/flight/telemetry/codec.cpp
+ground-station/backend/telemetry/decoder.py
+
+# --- Python (codegen, log parser, ground station backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Django ---
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+local_settings.py
+ground-station/backend/staticfiles/
+ground-station/backend/media/
+
+# --- Node / Vite frontend ---
+node_modules/
+ground-station/frontend/dist/
+ground-station/frontend/.vite/
+.npm/
+.pnpm-store/
+
+# --- MkDocs ---
+site/
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+
+# --- macOS ---
+.DS_Store
+
+# --- Windows ---
+Thumbs.db
+
+# --- Local secrets / overrides ---
+*.local
+.env
+.env.local

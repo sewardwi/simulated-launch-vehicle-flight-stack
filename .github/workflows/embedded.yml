@@ -1,0 +1,28 @@
+name: Embedded build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  embedded-build:
+    name: RP2040 cross-compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arm-none-eabi toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc-arm-none-eabi
+
+      - name: Configure (toolchain file only — no RP2040 source yet)
+        run: |
+          cmake -B build-embedded \
+            -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-arm-none-eabi.cmake \
+            -DFLIGHT_TARGET=rp2040 \
+            -DFLIGHT_BUILD_TESTS=OFF \
+            -DFLIGHT_BUILD_SIM=OFF
+        continue-on-error: true  # RP2040 platform source added in Step 15

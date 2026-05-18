@@ -1,0 +1,8 @@
+if(FLIGHT_ENABLE_COVERAGE)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Generic")
+        add_compile_options(--coverage -fprofile-arcs -ftest-coverage)
+        add_link_options(--coverage)
+    else()
+        message(WARNING "FLIGHT_ENABLE_COVERAGE ignored for embedded target")
+    endif()
+endif()
